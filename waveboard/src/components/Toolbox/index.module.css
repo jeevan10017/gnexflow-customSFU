@@ -1,0 +1,208 @@
+/* --- Base Container --- */
+.container {
+  position: fixed;
+  z-index: 900;
+  top: 30%;
+  transform: translateY(-50%); /* Slightly above middle */
+  right: 10px; /* Position on the right side for small screens */
+  left: auto;
+  width: 40px; /* Very thin width for single column */
+  padding: 8px 4px; /* Reduced horizontal padding */
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* Smaller gap for compact layout */
+  border-radius: 12px;
+  cursor: move;
+  transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+
+  /* Light Mode Styles */
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(5px);
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Section & Label Styles --- */
+.selectOptionContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Center all items */
+}
+
+.toolBoxLabel {
+  font-size: 9px; /* Smaller font for compact layout */
+  font-weight: 500;
+  margin-bottom: 4px;
+  color: #4b5563; /* Light mode text */
+  transition: color 0.3s;
+  text-align: center;
+}
+
+/* --- Color Swatches in single column --- */
+.colorsContainer {
+  display: flex;
+  flex-direction: column; /* Single column layout */
+  gap: 3px;
+  align-items: center;
+}
+
+.colorBox {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s;
+}
+
+.colorBox:hover {
+  transform: scale(1.1);
+}
+
+.noFillColorBox {
+  background-image: linear-gradient(to top left, transparent 47.5%, #ef4444 47.5%, #ef4444 52.5%, transparent 52.5%);
+  background-color: #fff;
+}
+
+.activeColorBox {
+  box-shadow: 0 0 0 2px #3b82f6;
+}
+
+.colorPicker {
+  width: 18px;
+  height: 18px;
+  border: none;
+  padding: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  background-color: transparent; /* Allow native color preview */
+}
+
+/* --- Size Slider --- */
+.sizeSlider {
+  width: 100%;
+  margin: 4px 0;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  outline: none;
+  background: #e5e7eb; /* Light mode track */
+  transition: background 0.3s;
+  writing-mode: bt-lr; /* IE */
+  -webkit-appearance: slider-vertical; /* WebKit */
+}
+
+/* Vertical slider for small screens */
+.sizeSlider {
+  width: 4px;
+  height: 60px; /* Fixed height for vertical slider */
+  -webkit-appearance: slider-vertical;
+  writing-mode: bt-lr;
+  transform: rotate(180deg); /* Flip to make it intuitive */
+}
+
+.sizeSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #3b82f6; /* Light mode thumb */
+  cursor: pointer;
+}
+
+.sizeSlider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #3b82f6;
+  cursor: pointer;
+  border: none;
+}
+
+/* --- Dark Mode Styles --- */
+.dark.container {
+  background-color: rgba(31, 41, 55, 0.85); /* gray-800 with transparency */
+  border: 1px solid #4b5563; /* gray-600 border */
+  backdrop-filter: blur(5px);
+}
+
+.dark .toolBoxLabel {
+  color: #d1d5db; /* gray-300 */
+}
+
+.dark .activeColorBox {
+  box-shadow: 0 0 0 2px #60a5fa; /* blue-400 */
+}
+
+.dark .noFillColorBox {
+  background-color: #374151; /* gray-700 */
+  border-color: #6b7280; /* gray-500 */
+}
+
+.dark .sizeSlider {
+  background: #4b5563; /* gray-600 */
+}
+
+.dark .sizeSlider::-webkit-slider-thumb {
+  background: #60a5fa; /* blue-400 */
+}
+
+.dark .sizeSlider::-moz-range-thumb {
+  background: #60a5fa;
+}
+
+/* --- Responsive styles for larger screens (desktop) --- */
+@media (min-width: 768px) {
+  .container {
+    top: 100px; /* Fixed position from top */
+    transform: none; /* Remove vertical centering */
+    left: 20px;
+    right: auto; /* Reset right positioning */
+    width: 90px;
+    padding: 10px;
+  }
+  
+  .toolBoxLabel {
+    font-size: 11px; /* Restore larger font */
+  }
+  
+  .colorsContainer {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Back to 2-column grid */
+    gap: 4px;
+    justify-items: center;
+  }
+  
+  .colorBox {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+  }
+  
+  .colorPicker {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+  }
+  
+  /* Horizontal slider for desktop */
+  .sizeSlider {
+    width: 100%;
+    height: 5px;
+    -webkit-appearance: none;
+    writing-mode: initial;
+    transform: none;
+  }
+  
+  .sizeSlider::-webkit-slider-thumb {
+    width: 14px;
+    height: 14px;
+  }
+  
+  .sizeSlider::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+  }
+}

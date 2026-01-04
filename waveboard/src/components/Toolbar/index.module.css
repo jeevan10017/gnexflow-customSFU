@@ -1,0 +1,74 @@
+
+.container {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;               
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(3px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  z-index: 1000;
+
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+}
+
+.toolItem {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 18px;       
+  padding: 6px;          
+  color: #333;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.toolItem:hover {
+  background-color: #f3f3f3;
+}
+
+.toolItem.active {
+  background-color: #dbeafe;
+  color: #2563eb;
+}
+
+/* Dark Mode */
+.dark {
+  background-color: rgba(42, 53, 71, 0.85);
+  border-color: #4b5563;
+}
+
+.dark .toolItem {
+  color: #e5e7eb;
+}
+
+.dark .toolItem:hover {
+  background-color: #4b5563;
+}
+
+.dark .toolItem.active {
+  background-color: #374151;
+  color: #60a5fa;
+}
+
+
+@media (min-width: 768px) {
+  .container {
+    flex-direction: row;
+    gap: 4px;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .toolItem {
+    font-size: 20px;
+    padding: 8px;
+  }
+}
